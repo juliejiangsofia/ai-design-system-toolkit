@@ -1,3 +1,5 @@
+> 历史来源参考，仅在目标项目已配置该库、核对真实 API 和版本后使用；名称与组件数量不代表当前项目已安装。
+
 # shadcn-vue Component Reference
 
 **Official site:** https://www.shadcn-vue.com
@@ -146,3 +148,4 @@ import { Badge } from '@/components/ui/badge'
   </Card>
 </template>
 ```
+
