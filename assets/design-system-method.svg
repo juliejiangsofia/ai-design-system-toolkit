@@ -1,136 +1,222 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1985" viewBox="0 0 2240 1985" role="img" aria-labelledby="title desc">
-<title id="title">设计系统的 Agent 工作流思维导图</title>
-<desc id="desc">从左到右展示根主题、三段工作职责及贯穿全程的治理与验证，各分支保留大纲中的全部内容。</desc>
-<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#202020}.line{fill:none;stroke:#b0b0b0;stroke-width:2}.leaf{fill:none;stroke:#d6d6d6;stroke-width:1.5}</style>
-<rect width="2240" height="1985" fill="white"/>
-<text x="45" y="65" font-size="39" font-weight="600">设计系统工作思路</text>
-<text x="45" y="108" font-size="24" fill="#666">三段职责，以及贯穿全程的治理和验证</text>
-<rect x="45" y="945.0" width="330" height="156" rx="8" fill="#f4f4f4" stroke="#777" stroke-width="1.8"/>
-<text x="210.0" y="1013.4" font-size="34" text-anchor="middle" font-weight="600">
-<tspan x="210.0" dy="0">设计系统的</tspan>
-<tspan x="210.0" dy="43">Agent 工作流</tspan>
+<svg xmlns="http://www.w3.org/2000/svg" width="2860" height="3243" viewBox="0 0 2860 3243" role="img" aria-labelledby="title desc">
+<title id="title">设计系统工作思路</title>
+<desc id="desc">按大纲层级展开，保留组件与模板 Spec、组件编写及提交审核机制的子节点。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#202020}.line{fill:none;stroke:#a8a8a8;stroke-width:2}.rule{fill:none;stroke:#d7d7d7;stroke-width:1.4}</style>
+<rect width="2860" height="3243" fill="white"/>
+<text x="45" y="65" font-size="40" font-weight="600">设计系统工作思路</text>
+<text x="45" y="108" font-size="25">已有 DESIGN.md → 视觉变量配置 → 依据 Spec 使用 → 编写、提交审核与维护</text>
+<rect x="45" y="1593.0" width="300" height="116" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="195.0" y="1640.7" font-size="32" text-anchor="middle" font-weight="600">
+<tspan x="195.0" dy="0">设计系统的 Agen</tspan>
+<tspan x="195.0" dy="43">t 工作流</tspan>
 </text>
-<path class="line" d="M375 1023.0 H440 V259.0 H515"/>
-<rect x="515" y="202.0" width="500" height="114" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
-<text x="765.0" y="248.3" font-size="31" text-anchor="middle" font-weight="600">
-<tspan x="765.0" dy="0">1. 创建设计系统</tspan>
-<tspan x="765.0" dy="43">先统一设计依据</tspan>
+<path class="line" d="M345 1651.0 H400 V303.0 H460"/>
+<rect x="460" y="245.0" width="430" height="116" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="675.0" y="292.4" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="675.0" dy="0">1. 配置视觉方案</tspan>
+<tspan x="675.0" dy="43">基于已有 DESIGN.md</tspan>
 </text>
-<path class="line" d="M1015 259.0 H1070 V179.0 H1125"/>
-<text x="1145" y="189.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">有系统就读取并补缺，无系统才创建</tspan>
+<path class="line" d="M890 303.0 H935 V180.0 H985"/>
+<text x="1005" y="190.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">读取已存在的 DESIGN.md 和设计变量</tspan>
 </text>
-<path class="leaf" d="M1125 213 H2170"/>
-<path class="line" d="M1015 259.0 H1070 V259.0 H1125"/>
-<text x="1145" y="269.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">所有设计参数使用变量，覆盖业务域与浅深模式</tspan>
+<path class="rule" d="M985 215 H2795"/>
+<path class="line" d="M890 303.0 H935 V262.0 H985"/>
+<text x="1005" y="272.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">按需求调整颜色、字体、圆角、阴影等视觉参数</tspan>
 </text>
-<path class="leaf" d="M1125 293 H2170"/>
-<path class="line" d="M1015 259.0 H1070 V339.0 H1125"/>
-<text x="1145" y="349.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">将设计变量映射到实际组件库</tspan>
+<path class="rule" d="M985 297 H2795"/>
+<path class="line" d="M890 303.0 H935 V344.0 H985"/>
+<text x="1005" y="354.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">全部设计参数使用变量，保持浅色/深色的对应关系</tspan>
 </text>
-<path class="leaf" d="M1125 373 H2170"/>
-<path class="line" d="M375 1023.0 H440 V641.0 H515"/>
-<rect x="515" y="584.0" width="500" height="114" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
-<text x="765.0" y="630.4" font-size="31" text-anchor="middle" font-weight="600">
-<tspan x="765.0" dy="0">2. 使用设计系统</tspan>
-<tspan x="765.0" dy="43">优先复用已有能力</tspan>
+<path class="rule" d="M985 379 H2795"/>
+<path class="line" d="M890 303.0 H935 V426.0 H985"/>
+<text x="1005" y="436.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">将调整后的变量映射到实际组件库</tspan>
 </text>
-<path class="line" d="M1015 641.0 H1070 V481.0 H1125"/>
-<text x="1145" y="491.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">明确需求、业务系统、框架与目标端</tspan>
+<path class="rule" d="M985 461 H2795"/>
+<path class="line" d="M345 1651.0 H400 V836.0 H460"/>
+<rect x="460" y="778.0" width="430" height="116" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="675.0" y="825.4" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="675.0" dy="0">2. 使用设计系统</tspan>
+<tspan x="675.0" dy="43">优先复用已有能力</tspan>
 </text>
-<path class="leaf" d="M1125 515 H2170"/>
-<path class="line" d="M1015 641.0 H1070 V561.0 H1125"/>
-<text x="1145" y="571.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">按需启用多端、多语言和 RTL 规则</tspan>
+<path class="line" d="M890 836.0 H935 V572.0 H985"/>
+<text x="1005" y="582.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">明确需求、业务系统、框架与目标端</tspan>
 </text>
-<path class="leaf" d="M1125 595 H2170"/>
-<path class="line" d="M1015 641.0 H1070 V641.0 H1125"/>
-<text x="1145" y="651.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">通过索引检索候选，读取 Spec、真实 API 和示例匹配需求</tspan>
+<path class="rule" d="M985 607 H2795"/>
+<path class="line" d="M890 836.0 H935 V654.0 H985"/>
+<text x="1005" y="664.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">按需启用多端、多语言和 RTL 规则</tspan>
 </text>
-<path class="leaf" d="M1125 675 H2170"/>
-<path class="line" d="M1015 641.0 H1070 V721.0 H1125"/>
-<text x="1145" y="731.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">按契约配置数据/状态/插槽/事件，绑定变量并组合页面</tspan>
+<path class="rule" d="M985 689 H2795"/>
+<path class="line" d="M890 836.0 H935 V818.0 H985"/>
+<rect x="985" y="760.0" width="575" height="116" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="1272.5" y="807.4" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="1272.5" dy="0">通过组件与模板的 Agent 可读 Spec</tspan>
+<tspan x="1272.5" dy="43"> 查找并匹配</tspan>
 </text>
-<path class="leaf" d="M1125 755 H2170"/>
-<path class="line" d="M1015 641.0 H1070 V801.0 H1125"/>
-<text x="1145" y="811.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">验证实际调用；确认能力缺口后进入第三段</tspan>
+<path class="line" d="M1560 818.0 H1615 V736.0 H1680"/>
+<text x="1700" y="746.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">每项 Spec 写清用途、适用场景、支持系统及环境，提供检索依据</tspan>
 </text>
-<path class="leaf" d="M1125 835 H2170"/>
-<path class="line" d="M375 1023.0 H440 V1103.0 H515"/>
-<rect x="515" y="1046.0" width="500" height="114" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
-<text x="765.0" y="1092.3" font-size="31" text-anchor="middle" font-weight="600">
-<tspan x="765.0" dy="0">3. 编写与维护组件</tspan>
-<tspan x="765.0" dy="43">把缺口变成可复用能力</tspan>
+<path class="rule" d="M1680 771 H2795"/>
+<path class="line" d="M1560 818.0 H1615 V818.0 H1680"/>
+<text x="1700" y="828.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">索引关联身份/版本、Spec、源码和用例，帮助定位候选</tspan>
 </text>
-<path class="line" d="M1015 1103.0 H1070 V943.0 H1125"/>
-<text x="1145" y="953.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">需求直写，或从网页采集参考后实现</tspan>
+<path class="rule" d="M1680 853 H2795"/>
+<path class="line" d="M1560 818.0 H1615 V900.0 H1680"/>
+<text x="1700" y="910.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">读取 Spec、真实 API 和示例，核对数据/状态/扩展需求</tspan>
 </text>
-<path class="leaf" d="M1125 977 H2170"/>
-<path class="line" d="M1015 1103.0 H1070 V1023.0 H1125"/>
-<text x="1145" y="1033.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">交付完整组件、Agent 可读 Spec 和真实用例</tspan>
+<path class="rule" d="M1680 935 H2795"/>
+<path class="line" d="M890 836.0 H935 V1018.0 H985"/>
+<text x="1005" y="1028.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">按契约配置数据/状态/插槽/事件，绑定变量并组合页面</tspan>
 </text>
-<path class="leaf" d="M1125 1057 H2170"/>
-<path class="line" d="M1015 1103.0 H1070 V1103.0 H1125"/>
-<text x="1145" y="1113.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">判断基础库/业务库及新建/更新，登记候选并提交审核</tspan>
+<path class="rule" d="M985 1053 H2795"/>
+<path class="line" d="M890 836.0 H935 V1100.0 H985"/>
+<text x="1005" y="1110.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">验证实际调用；确认能力缺口后进入第三段</tspan>
 </text>
-<path class="leaf" d="M1125 1137 H2170"/>
-<path class="line" d="M1015 1103.0 H1070 V1183.0 H1125"/>
-<text x="1145" y="1193.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">对应负责人确认分类和变更，合并后正式归库</tspan>
+<path class="rule" d="M985 1135 H2795"/>
+<path class="line" d="M345 1651.0 H400 V1874.0 H460"/>
+<rect x="460" y="1816.0" width="430" height="116" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="675.0" y="1863.3" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="675.0" dy="0">3. 编写与维护组件</tspan>
+<tspan x="675.0" dy="43">把缺口变成可复用能力</tspan>
 </text>
-<path class="leaf" d="M1125 1217 H2170"/>
-<path class="line" d="M1015 1103.0 H1070 V1263.0 H1125"/>
-<text x="1145" y="1273.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">检测已发布变更，按策略同步并验证消费项目</tspan>
+<path class="line" d="M890 1874.0 H935 V1246.0 H985"/>
+<text x="1005" y="1256.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">需求直写，或从网页采集参考后实现</tspan>
 </text>
-<path class="leaf" d="M1125 1297 H2170"/>
-<path class="line" d="M375 1023.0 H440 V1485.0 H515"/>
-<rect x="515" y="1432.0" width="500" height="106" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
-<text x="765.0" y="1495.8" font-size="31" text-anchor="middle" font-weight="600">
-<tspan x="765.0" dy="0">贯穿全程的治理</tspan>
+<path class="rule" d="M985 1281 H2795"/>
+<path class="line" d="M890 1874.0 H935 V1574.0 H985"/>
+<rect x="985" y="1520.0" width="575" height="108" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="1272.5" y="1584.8" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="1272.5" dy="0">编写 Agent 能读懂的组件</tspan>
 </text>
-<path class="line" d="M1015 1485.0 H1070 V1405.0 H1125"/>
-<text x="1145" y="1415.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">开放贡献，正式共享库按负责人规则准入</tspan>
+<path class="line" d="M1560 1574.0 H1615 V1328.0 H1680"/>
+<text x="1700" y="1338.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">定义职责、适用/不适用场景、支持系统及技术环境</tspan>
 </text>
-<path class="leaf" d="M1125 1439 H2170"/>
-<path class="line" d="M1015 1485.0 H1070 V1485.0 H1125"/>
-<text x="1145" y="1495.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">设计系统负责人可纠正分类、要求修改或拒绝</tspan>
+<path class="rule" d="M1680 1363 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1410.0 H1680"/>
+<text x="1700" y="1420.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">提供真实源码/导出和最小可运行用法</tspan>
 </text>
-<path class="leaf" d="M1125 1519 H2170"/>
-<path class="line" d="M1015 1485.0 H1070 V1565.0 H1125"/>
-<text x="1145" y="1575.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">待审事件及时提醒，定时汇总组件及 Skill 变化</tspan>
+<path class="rule" d="M1680 1445 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1492.0 H1680"/>
+<text x="1700" y="1502.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">写清 Props/API、Slots、Events 的类型、默认值和行为</tspan>
 </text>
-<path class="leaf" d="M1125 1599 H2170"/>
-<path class="line" d="M375 1023.0 H440 V1787.0 H515"/>
-<rect x="515" y="1734.0" width="500" height="106" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
-<text x="765.0" y="1797.8" font-size="31" text-anchor="middle" font-weight="600">
-<tspan x="765.0" dy="0">贯穿全程的验证</tspan>
+<path class="rule" d="M1680 1527 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1574.0 H1680"/>
+<text x="1700" y="1584.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">明确状态归属、数据依赖、组合边界和异常表现</tspan>
 </text>
-<path class="line" d="M1015 1787.0 H1070 V1707.0 H1125"/>
-<text x="1145" y="1717.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">功能与业务逻辑是否正确</tspan>
+<path class="rule" d="M1680 1609 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1656.0 H1680"/>
+<text x="1700" y="1666.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">引用已有 DESIGN.md 的变量，注明浅深主题及适配规则</tspan>
 </text>
-<path class="leaf" d="M1125 1741 H2170"/>
-<path class="line" d="M1015 1787.0 H1070 V1787.0 H1125"/>
-<text x="1145" y="1797.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">设计变量、主题和适配是否符合约定</tspan>
+<path class="rule" d="M1680 1691 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1738.0 H1680"/>
+<text x="1700" y="1748.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">关联原始 Figma、版本及实际验证结果，未知项标缺失</tspan>
 </text>
-<path class="leaf" d="M1125 1821 H2170"/>
-<path class="line" d="M1015 1787.0 H1070 V1867.0 H1125"/>
-<text x="1145" y="1877.5" font-size="30" text-anchor="start" font-weight="400">
-<tspan x="1145" dy="0">Agent 是否按规则执行；发现偏离后修正规则并复测</tspan>
+<path class="rule" d="M1680 1773 H2795"/>
+<path class="line" d="M1560 1574.0 H1615 V1820.0 H1680"/>
+<text x="1700" y="1830.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">同步维护实现、Spec、示例及检索信息，供后续 Agent 使用</tspan>
 </text>
-<path class="leaf" d="M1125 1901 H2170"/>
+<path class="rule" d="M1680 1855 H2795"/>
+<path class="line" d="M890 1874.0 H935 V1979.0 H985"/>
+<rect x="985" y="1925.0" width="575" height="108" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="1272.5" y="1989.8" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="1272.5" dy="0">判断归属及新建/更新</tspan>
+</text>
+<path class="line" d="M1560 1979.0 H1615 V1938.0 H1680"/>
+<text x="1700" y="1948.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">通用基础能力回自有基础库，领域能力回业务库</tspan>
+</text>
+<path class="rule" d="M1680 1973 H2795"/>
+<path class="line" d="M1560 1979.0 H1615 V2020.0 H1680"/>
+<text x="1700" y="2030.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">已有组件增加 Slot/功能沿用原 ID；新业务组件按 Scope 准入</tspan>
+</text>
+<path class="rule" d="M1680 2055 H2795"/>
+<path class="line" d="M890 1874.0 H935 V2261.0 H985"/>
+<rect x="985" y="2207.0" width="575" height="108" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="1272.5" y="2271.8" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="1272.5" dy="0">提交与审核机制</tspan>
+</text>
+<path class="line" d="M1560 2261.0 H1615 V2138.0 H1680"/>
+<text x="1700" y="2148.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">完成实现/Spec/示例及验证，登记候选并提交 PR/变更包</tspan>
+</text>
+<path class="rule" d="M1680 2173 H2795"/>
+<path class="line" d="M1560 2261.0 H1615 V2220.0 H1680"/>
+<text x="1700" y="2230.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">设计师审核分类/视觉/交互，前端审核实现/API/兼容性</tspan>
+</text>
+<path class="rule" d="M1680 2255 H2795"/>
+<path class="line" d="M1560 2261.0 H1615 V2302.0 H1680"/>
+<text x="1700" y="2312.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">按反馈修改并复审，通过后合并正式库，再按策略发布</tspan>
+</text>
+<path class="rule" d="M1680 2337 H2795"/>
+<path class="line" d="M1560 2261.0 H1615 V2384.0 H1680"/>
+<text x="1700" y="2394.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1700" dy="0">候选不当作正式稳定组件使用，生成 Agent 不自行批准</tspan>
+</text>
+<path class="rule" d="M1680 2419 H2795"/>
+<path class="line" d="M890 1874.0 H935 V2502.0 H985"/>
+<text x="1005" y="2512.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">检测已发布变更，按策略同步并验证消费项目</tspan>
+</text>
+<path class="rule" d="M985 2537 H2795"/>
+<path class="line" d="M345 1651.0 H400 V2730.0 H460"/>
+<rect x="460" y="2676.0" width="430" height="108" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="675.0" y="2740.8" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="675.0" dy="0">贯穿全程的治理</tspan>
+</text>
+<path class="line" d="M890 2730.0 H935 V2648.0 H985"/>
+<text x="1005" y="2658.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">开放贡献，正式共享库按负责人规则准入</tspan>
+</text>
+<path class="rule" d="M985 2683 H2795"/>
+<path class="line" d="M890 2730.0 H935 V2730.0 H985"/>
+<text x="1005" y="2740.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">设计系统负责人可纠正分类、要求修改或拒绝</tspan>
+</text>
+<path class="rule" d="M985 2765 H2795"/>
+<path class="line" d="M890 2730.0 H935 V2812.0 H985"/>
+<text x="1005" y="2822.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">待审事件及时提醒，定时汇总组件及 Skill 变化</tspan>
+</text>
+<path class="rule" d="M985 2847 H2795"/>
+<path class="line" d="M345 1651.0 H400 V3040.0 H460"/>
+<rect x="460" y="2986.0" width="430" height="108" rx="6" fill="white" stroke="#999" stroke-width="1.7"/>
+<text x="675.0" y="3050.8" font-size="31" text-anchor="middle" font-weight="600">
+<tspan x="675.0" dy="0">贯穿全程的验证</tspan>
+</text>
+<path class="line" d="M890 3040.0 H935 V2958.0 H985"/>
+<text x="1005" y="2968.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">功能与业务逻辑是否正确</tspan>
+</text>
+<path class="rule" d="M985 2993 H2795"/>
+<path class="line" d="M890 3040.0 H935 V3040.0 H985"/>
+<text x="1005" y="3050.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">设计变量、主题和适配是否符合约定</tspan>
+</text>
+<path class="rule" d="M985 3075 H2795"/>
+<path class="line" d="M890 3040.0 H935 V3122.0 H985"/>
+<text x="1005" y="3132.5" font-size="30" text-anchor="start" font-weight="400">
+<tspan x="1005" dy="0">Agent 是否按规则执行；发现偏离后修正规则并复测</tspan>
+</text>
+<path class="rule" d="M985 3157 H2795"/>
 </svg>

@@ -5,23 +5,44 @@
   </head>
   <body>
     <outline text="设计系统的 Agent 工作流">
-      <outline text="1. 创建设计系统：先统一设计依据">
-        <outline text="有系统就读取并补缺，无系统才创建" />
-        <outline text="所有设计参数使用变量，覆盖业务域与浅深模式" />
-        <outline text="将设计变量映射到实际组件库" />
+      <outline text="1. 配置视觉方案：基于已有 DESIGN.md">
+        <outline text="读取已存在的 DESIGN.md 和设计变量" />
+        <outline text="按需求调整颜色、字体、圆角、阴影等视觉参数" />
+        <outline text="全部设计参数使用变量，保持浅色/深色的对应关系" />
+        <outline text="将调整后的变量映射到实际组件库" />
       </outline>
       <outline text="2. 使用设计系统：优先复用已有能力">
         <outline text="明确需求、业务系统、框架与目标端" />
         <outline text="按需启用多端、多语言和 RTL 规则" />
-        <outline text="通过索引检索候选，读取 Spec、真实 API 和示例匹配需求" />
+        <outline text="通过组件与模板的 Agent 可读 Spec 查找并匹配">
+          <outline text="每项 Spec 写清用途、适用场景、支持系统及环境，提供检索依据" />
+          <outline text="索引关联身份/版本、Spec、源码和用例，帮助定位候选" />
+          <outline text="读取 Spec、真实 API 和示例，核对数据/状态/扩展需求" />
+        </outline>
         <outline text="按契约配置数据/状态/插槽/事件，绑定变量并组合页面" />
         <outline text="验证实际调用；确认能力缺口后进入第三段" />
       </outline>
       <outline text="3. 编写与维护组件：把缺口变成可复用能力">
         <outline text="需求直写，或从网页采集参考后实现" />
-        <outline text="交付完整组件、Agent 可读 Spec 和真实用例" />
-        <outline text="判断基础库/业务库及新建/更新，登记候选并提交审核" />
-        <outline text="对应负责人确认分类和变更，合并后正式归库" />
+        <outline text="编写 Agent 能读懂的组件">
+          <outline text="定义职责、适用/不适用场景、支持系统及技术环境" />
+          <outline text="提供真实源码/导出和最小可运行用法" />
+          <outline text="写清 Props/API、Slots、Events 的类型、默认值和行为" />
+          <outline text="明确状态归属、数据依赖、组合边界和异常表现" />
+          <outline text="引用已有 DESIGN.md 的变量，注明浅深主题及适配规则" />
+          <outline text="关联原始 Figma、版本及实际验证结果，未知项标缺失" />
+          <outline text="同步维护实现、Spec、示例及检索信息，供后续 Agent 使用" />
+        </outline>
+        <outline text="判断归属及新建/更新">
+          <outline text="通用基础能力回自有基础库，领域能力回业务库" />
+          <outline text="已有组件增加 Slot/功能沿用原 ID；新业务组件按 Scope 准入" />
+        </outline>
+        <outline text="提交与审核机制">
+          <outline text="完成实现/Spec/示例及验证，登记候选并提交 PR/变更包" />
+          <outline text="设计师审核分类/视觉/交互，前端审核实现/API/兼容性" />
+          <outline text="按反馈修改并复审，通过后合并正式库，再按策略发布" />
+          <outline text="候选不当作正式稳定组件使用，生成 Agent 不自行批准" />
+        </outline>
         <outline text="检测已发布变更，按策略同步并验证消费项目" />
       </outline>
       <outline text="贯穿全程的治理">
