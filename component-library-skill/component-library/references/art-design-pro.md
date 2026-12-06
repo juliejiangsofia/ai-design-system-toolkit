@@ -1,3 +1,5 @@
+> 历史来源参考，仅在目标项目已配置该库、核对真实 API 和版本后使用；名称与组件数量不代表当前项目已安装。
+
 # Art Design Pro 组件清单
 
 源码位置: `<project-root>/src/components/core/`
@@ -115,3 +117,4 @@
 | `ArtResultPage` | 结果页 (成功/失败) |
 | `AuthTopBar` | 登录页顶栏 |
 | `LoginLeftView` | 登录页左侧 |
+

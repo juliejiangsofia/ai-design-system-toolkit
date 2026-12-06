@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1130" viewBox="0 0 2200 1130" role="img" aria-labelledby="title desc">
+<title id="title">AI 设计系统：三段工作流与持续更新</title><desc id="desc">从左至右准备设计系统、使用设计系统、生成维护业务组件；下方为组件库变更检测与同步闭环。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10" fill="none" stroke="#64748b" stroke-width="1.6"/></marker></defs>
+<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#172238} .small{font-size:22px;fill:#52627a} .node{font-size:26px} .heading{font-size:30px;font-weight:650} .arrow{fill:none;stroke:#64748b;stroke-width:2.5;marker-end:url(#arrow)} .label{font-size:21px;fill:#4b607b}</style>
+<rect width="2200" height="1130" fill="#f8fafc"/>
+<text x="50" y="66" text-anchor="start" class="heading"><tspan x="50" dy="0">AI 设计系统 · 从创建到使用，再到持续复用</tspan></text>
+<text x="50" y="111" text-anchor="start" class="small"><tspan x="50" dy="0">三段可独立调用；无现成系统时从左开始，有成熟系统时读取后直接进入使用流程。</tspan></text>
+<rect x="40" y="155" width="680" height="710" rx="18" fill="#eef3ff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="68" y="205" text-anchor="start" class="heading"><tspan x="68" dy="0">01  准备设计系统</tspan></text>
+<text x="68" y="245" text-anchor="start" class="small"><tspan x="68" dy="0">创建 Skill / 读取团队现有规范</tspan></text>
+<rect x="760" y="155" width="680" height="710" rx="18" fill="#eaf7f3" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="788" y="205" text-anchor="start" class="heading"><tspan x="788" dy="0">02  使用设计系统 · Frontend SOP</tspan></text>
+<text x="788" y="245" text-anchor="start" class="small"><tspan x="788" dy="0">选择、配置和组合已有组件</tspan></text>
+<rect x="1480" y="155" width="680" height="710" rx="18" fill="#fff4e9" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1508" y="205" text-anchor="start" class="heading"><tspan x="1508" dy="0">03  业务组件生成与维护</tspan></text>
+<text x="1508" y="245" text-anchor="start" class="small"><tspan x="1508" dy="0">component-authoring / 参考复刻分支</tspan></text>
+<rect x="70" y="295" width="295" height="110" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="217.5" y="340.0" text-anchor="middle" class="node"><tspan x="217.5" dy="0">没有现成系统</tspan><tspan x="217.5" dy="36">创建基础设计参数</tspan></text>
+<rect x="395" y="295" width="295" height="110" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="542.5" y="340.0" text-anchor="middle" class="node"><tspan x="542.5" dy="0">已有设计系统</tspan><tspan x="542.5" dy="36">读取并核对覆盖</tspan></text>
+<path d="M217 405 V430 H380 V450" class="arrow"/>
+<path d="M542 405 V430 H380 V450" class="arrow"/>
+<rect x="70" y="450" width="620" height="120" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="380.0" y="482.0" text-anchor="middle" class="node"><tspan x="380.0" dy="0">配色、圆角、阴影等统一参数</tspan><tspan x="380.0" dy="36">浅色 / 深色颜色成对定义</tspan><tspan x="380.0" dy="36">输出设计规范与主题变量</tspan></text>
+<text x="380" y="640" text-anchor="middle" class="small"><tspan x="380" dy="0">组件继承同一套参数</tspan><tspan x="380" dy="36">设计系统创建不等于重造基础组件库</tspan></text>
+<rect x="790" y="290" width="620" height="115" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1100.0" y="337.5" text-anchor="middle" class="node"><tspan x="1100.0" dy="0">确认页面任务与目标端</tspan><tspan x="1100.0" dy="36">按需启用多端、多语言、RTL 规则</tspan></text>
+<path d="M1100 405 V445" class="arrow"/>
+<rect x="790" y="445" width="620" height="115" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1100.0" y="492.5" text-anchor="middle" class="node"><tspan x="1100.0" dy="0">映射主题参数到实际组件库</tspan><tspan x="1100.0" dy="36">查找已有模板、业务组件和基础组件</tspan></text>
+<path d="M690 510 H740 V502 H790" class="arrow"/>
+<path d="M1100 560 V640" class="arrow"/>
+<text x="1100" y="607" text-anchor="middle" class="label"><tspan x="1100" dy="0">已有组件能覆盖</tspan></text>
+<rect x="790" y="640" width="620" height="135" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1100.0" y="679.5" text-anchor="middle" class="node"><tspan x="1100.0" dy="0">复用组件并搭建页面</tspan><tspan x="1100.0" dy="36">验收功能、浅深主题</tspan><tspan x="1100.0" dy="36">及启用的语言 / 端适配</tspan></text>
+<rect x="1510" y="290" width="295" height="95" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1657.5" y="327.5" text-anchor="middle" class="node"><tspan x="1657.5" dy="0">需求描述</tspan><tspan x="1657.5" dy="36">Agent 直接编写</tspan></text>
+<rect x="1835" y="290" width="295" height="95" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1982.5" y="327.5" text-anchor="middle" class="node"><tspan x="1982.5" dy="0">优秀参考</tspan><tspan x="1982.5" dy="36">插件采集后实现</tspan></text>
+<path d="M1657 385 V403 H1820 V430" class="arrow"/>
+<path d="M1982 385 V403 H1820 V430" class="arrow"/>
+<rect x="1510" y="430" width="620" height="85" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1820.0" y="480.5" text-anchor="middle" class="node"><tspan x="1820.0" dy="0">实现遵循既有主题与适配规则</tspan></text>
+<path d="M1410 502 H1460 V472 H1510" class="arrow"/>
+<text x="1560" y="550" text-anchor="middle" class="label"><tspan x="1560" dy="0">缺少 / 需修改组件</tspan></text>
+<path d="M1820 515 V575" class="arrow"/>
+<rect x="1510" y="575" width="620" height="90" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1820.0" y="610.0" text-anchor="middle" class="node"><tspan x="1820.0" dy="0">Agent 整理代码与组件 spec</tspan><tspan x="1820.0" dy="36">API / Props、Slots、Events、示例与来源</tspan></text>
+<path d="M1820 665 V705" class="arrow"/>
+<rect x="1510" y="705" width="620" height="85" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1820.0" y="755.5" text-anchor="middle" class="node"><tspan x="1820.0" dy="0">验证后归库，更新索引与版本</tspan></text>
+<path d="M1820 790 V825 H1450 V708 H1410" class="arrow"/>
+<text x="1630" y="852" text-anchor="middle" class="label"><tspan x="1630" dy="0">归库后回到页面复用</tspan></text>
+<rect x="40" y="910" width="2120" height="160" rx="18" fill="#edf2f8" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="65" y="949" text-anchor="start" class="heading"><tspan x="65" dy="0">持续更新闭环 · 贯穿三段</tspan></text>
+<rect x="65" y="976" width="380" height="62" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="255.0" y="1015.0" text-anchor="middle" class="node"><tspan x="255.0" dy="0">定时 / 手动 / 事件触发</tspan></text>
+<path d="M445 1007 H485" class="arrow"/>
+<rect x="485" y="976" width="380" height="62" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="675.0" y="1015.0" text-anchor="middle" class="node"><tspan x="675.0" dy="0">拉取已发布修订并对比</tspan></text>
+<path d="M865 1007 H905" class="arrow"/>
+<rect x="905" y="976" width="380" height="62" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1095.0" y="1015.0" text-anchor="middle" class="node"><tspan x="1095.0" dy="0">提示变化和已知影响</tspan></text>
+<path d="M1285 1007 H1325" class="arrow"/>
+<rect x="1325" y="976" width="380" height="62" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1515.0" y="1015.0" text-anchor="middle" class="node"><tspan x="1515.0" dy="0">按策略同步 / 迁移 / 验证</tspan></text>
+<path d="M1705 1007 H1745" class="arrow"/>
+<rect x="1745" y="976" width="380" height="62" rx="18" fill="#fff" stroke="#dbe3ed" stroke-width="1.5"/>
+<text x="1935.0" y="1015.0" text-anchor="middle" class="node"><tspan x="1935.0" dy="0">记录应用版本与回退点</tspan></text>
+<text x="50" y="1103" text-anchor="start" class="small"><tspan x="50" dy="0">图示为目标完整链路；已提供 Skill 与目录检查器，真实组件生成、源码升级和宿主适配仍需结合项目验证。</tspan></text>
+</svg>
