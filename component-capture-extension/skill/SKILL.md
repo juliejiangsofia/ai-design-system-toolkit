@@ -8,6 +8,10 @@ description: >-
 
 # Component Replicate
 
+本 Skill 提供采集参考到视觉实现的分支。若环境有 component-authoring，由其组织公共接口、spec、
+验证和归库，并调用本 Skill 处理采集证据；不要再反向调用 component-authoring 形成循环。
+独立使用时仍交付真实用法与缺失项，不把视觉还原声称为完整组件治理。
+
 ## 核对目标和证据
 
 读取项目指令、设计主文档、package.json、lockfile 与组件用例。
