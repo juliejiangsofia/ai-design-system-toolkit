@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>设计系统的 Agent 工作流</title>
+  </head>
+  <body>
+    <outline text="设计系统的 Agent 工作流">
+      <outline text="1. 创建设计系统：先统一设计依据">
+        <outline text="有系统就读取并补缺，无系统才创建" />
+        <outline text="所有设计参数使用变量，覆盖业务域与浅深模式" />
+        <outline text="将设计变量映射到实际组件库" />
+      </outline>
+      <outline text="2. 使用设计系统：优先复用已有能力">
+        <outline text="明确需求、业务系统、框架与目标端" />
+        <outline text="按需启用多端、多语言和 RTL 规则" />
+        <outline text="查找组件与模板，组合页面；缺能力进入第三段" />
+      </outline>
+      <outline text="3. 编写与维护组件：把缺口变成可复用能力">
+        <outline text="需求直写，或从网页采集参考后实现" />
+        <outline text="交付完整组件、Agent 可读 Spec 和真实用例" />
+        <outline text="判断新建还是更新，按所属库和审核规则归库" />
+        <outline text="检测已发布变更，按策略同步并验证消费项目" />
+      </outline>
+      <outline text="贯穿全程的验证">
+        <outline text="功能与业务逻辑是否正确" />
+        <outline text="设计变量、主题和适配是否符合约定" />
+        <outline text="Agent 是否按规则执行；发现偏离后修正规则并复测" />
+      </outline>
+    </outline>
+  </body>
+</opml>
