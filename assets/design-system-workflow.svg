@@ -36,9 +36,9 @@
 <path d="M1610 421 V451" class="down"/>
 <text x="1610" y="481" class="" text-anchor="middle"><tspan x="1610" dy="0">支持系统、API、Slots、Events</tspan><tspan x="1610" dy="35">用例、设计来源与版本；测试并修正</tspan></text>
 <path d="M1610 528 V555" class="down"/>
-<text x="1610" y="585" class="" text-anchor="middle"><tspan x="1610" dy="0">归库：代码 + spec + 索引</tspan><tspan x="1610" dy="35">后续页面可以直接检索和复用</tspan></text>
+<text x="1610" y="585" class="" text-anchor="middle"><tspan x="1610" dy="0">审核归库：代码 + spec + 索引</tspan><tspan x="1610" dy="35">后续页面可以直接检索和复用</tspan></text>
 <path d="M1368 656 H1852" fill="none" stroke="#ddd" stroke-width="1"/>
-<text x="1610" y="693" class="sub" text-anchor="middle"><tspan x="1610" dy="0">持续维护：定时拉取、比较和提示变化</tspan><tspan x="1610" dy="35">按策略同步 / 迁移，验证后更新修订</tspan></text>
+<text x="1610" y="693" class="sub" text-anchor="middle"><tspan x="1610" dy="0">维护者：待审事件提醒、定时汇总</tspan><tspan x="1610" dy="35">消费方：发布后同步 / 迁移并验证</tspan></text>
 <path d="M580 409 H690" class="link"/>
 <text x="635" y="381" class="small" text-anchor="middle"><tspan x="635" dy="0">主题参数</tspan></text>
 <path d="M1230 409 H1340" class="link"/>

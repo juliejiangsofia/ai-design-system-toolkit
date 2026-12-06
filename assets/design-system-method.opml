@@ -18,8 +18,14 @@
       <outline text="3. 编写与维护组件：把缺口变成可复用能力">
         <outline text="需求直写，或从网页采集参考后实现" />
         <outline text="交付完整组件、Agent 可读 Spec 和真实用例" />
-        <outline text="判断新建还是更新，按所属库和审核规则归库" />
+        <outline text="判断基础库/业务库及新建/更新，登记候选并提交审核" />
+        <outline text="对应负责人确认分类和变更，合并后正式归库" />
         <outline text="检测已发布变更，按策略同步并验证消费项目" />
+      </outline>
+      <outline text="贯穿全程的治理">
+        <outline text="开放贡献，正式共享库按负责人规则准入" />
+        <outline text="设计系统负责人可纠正分类、要求修改或拒绝" />
+        <outline text="待审事件及时提醒，定时汇总组件及 Skill 变化" />
       </outline>
       <outline text="贯穿全程的验证">
         <outline text="功能与业务逻辑是否正确" />
