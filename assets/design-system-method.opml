@@ -1,59 +1,38 @@
 <?xml version='1.0' encoding='utf-8'?>
 <opml version="2.0">
   <head>
-    <title>设计系统的 Agent 工作流</title>
+    <title>设计系统agent</title>
   </head>
   <body>
-    <outline text="设计系统的 Agent 工作流">
-      <outline text="1. 配置视觉方案：基于已有 DESIGN.md">
-        <outline text="读取已存在的 DESIGN.md 和设计变量" />
-        <outline text="按需求调整颜色、字体、圆角、阴影等视觉参数" />
-        <outline text="全部设计参数使用变量，保持浅色/深色的对应关系" />
-        <outline text="将调整后的变量映射到实际组件库" />
+    <outline text="设计系统agent">
+      <outline text="1.设计变量体系">
+        <outline text="开始前先确定设计变量，包括颜色、圆角等" />
+        <outline text="所有组件和页面都遵循变量体系" />
+        <outline text="自动适配暗色模式，实现一键切换颜色" />
       </outline>
-      <outline text="2. 使用设计系统：优先复用已有能力">
-        <outline text="明确需求、业务系统、框架与目标端" />
-        <outline text="按需启用多端、多语言和 RTL 规则" />
-        <outline text="通过组件与模板的 Agent 可读 Spec 查找并匹配">
-          <outline text="每项 Spec 写清用途、适用场景、支持系统及环境，提供检索依据" />
-          <outline text="索引关联身份/版本、Spec、源码和用例，帮助定位候选" />
-          <outline text="读取 Spec、真实 API 和示例，核对数据/状态/扩展需求" />
-        </outline>
-        <outline text="按契约配置数据/状态/插槽/事件，绑定变量并组合页面" />
-        <outline text="验证实际调用；确认能力缺口后进入第三段" />
+      <outline text="2.应用正确的组件和页面模板">
+        <outline text="明确需求、框架，以及应用设备" />
+        <outline text="按需使用多端适配、多语言适配和 RTL 适配（已写在 Skill 中）" />
+        <outline text="通过检索、读取 Spec，选择合适的组件，应用正确的 API" />
+        <outline text="将组件按照页面模板的规则组合在一起" />
       </outline>
-      <outline text="3. 编写与维护组件：把缺口变成可复用能力">
-        <outline text="需求直写，或从网页采集参考后实现" />
-        <outline text="编写 Agent 能读懂的组件">
-          <outline text="定义职责、适用/不适用场景、支持系统及技术环境" />
-          <outline text="提供真实源码/导出和最小可运行用法" />
-          <outline text="写清 Props/API、Slots、Events 的类型、默认值和行为" />
-          <outline text="明确状态归属、数据依赖、组合边界和异常表现" />
-          <outline text="引用已有 DESIGN.md 的变量，注明浅深主题及适配规则" />
-          <outline text="关联原始 Figma、版本及实际验证结果，未知项标缺失" />
-          <outline text="同步维护实现、Spec、示例及检索信息，供后续 Agent 使用" />
-        </outline>
-        <outline text="判断归属及新建/更新">
-          <outline text="通用基础能力回自有基础库，领域能力回业务库" />
-          <outline text="已有组件增加 Slot/功能沿用原 ID；新业务组件按 Scope 准入" />
-        </outline>
-        <outline text="提交与审核机制">
-          <outline text="完成实现/Spec/示例及验证，登记候选并提交 PR/变更包" />
-          <outline text="设计师审核分类/视觉/交互，前端审核实现/API/兼容性" />
-          <outline text="按反馈修改并复审，通过后合并正式库，再按策略发布" />
-          <outline text="候选不当作正式稳定组件使用，生成 Agent 不自行批准" />
-        </outline>
-        <outline text="检测已发布变更，按策略同步并验证消费项目" />
+      <outline text="3.及时更新业务组件并沉淀">
+        <outline text="需求直接转化为组件（组件编写 Skill）" />
+        <outline text="从网页采集参考组件，并转化为可使用的业务组件（组件编写 Skill、组件采集插件）" />
+        <outline text="已有新组件，Agent 帮助封装为可沉淀的业务组件，并说明组件边界：哪些可自定义、哪些为固定内容" />
       </outline>
-      <outline text="贯穿全程的治理">
-        <outline text="开放贡献，正式共享库按负责人规则准入" />
-        <outline text="设计系统负责人可纠正分类、要求修改或拒绝" />
-        <outline text="待审事件及时提醒，定时汇总组件及 Skill 变化" />
+      <outline text="负责人审核机制">
+        <outline text="Agent 首先审核组件更新类别">
+          <outline text="新的业务组件（组件编写 Skill）" />
+          <outline text="原有组件加 Slot 或者加功能（组件编写 Skill）" />
+          <outline text="稳定后可加白名单，免审核" />
+        </outline>
+        <outline text="设定 Agent 定时任务汇报给负责人进行审核，审核通过后入库" />
       </outline>
-      <outline text="贯穿全程的验证">
-        <outline text="功能与业务逻辑是否正确" />
-        <outline text="设计变量、主题和适配是否符合约定" />
-        <outline text="Agent 是否按规则执行；发现偏离后修正规则并复测" />
+      <outline text="验证机制">
+        <outline text="在交付之前 Agent 先进行一遍验证" />
+        <outline text="设计变量是否严丝合缝" />
+        <outline text="适配是否合理" />
       </outline>
     </outline>
   </body>

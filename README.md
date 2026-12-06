@@ -1,180 +1,92 @@
 # AI Design System Toolkit
 
-把设计系统从“供人查阅的规范”，整理成 Agent 能遵循、使用、扩展并持续维护的工作方法。
+一套面向 AI Coding 的设计系统工具集。它由五个 Skill 和一个浏览器采集插件组成，帮助 Agent 使用设计变量、选择组件和页面模板，并编写、整理可复用组件。
 
-核心思路是：**先基于已有 DESIGN.md 调整颜色、圆角等视觉变量，再依据组件和模板的 Agent 可读 Spec 匹配需求、正确使用；遇到缺口时编写或修改组件，将实现、Spec 和用例提交审核，归库后供下一次复用。测试和更新贯穿这条链路。**
+Skill 提供工作步骤和规则；浏览器插件提供网页组件参考。它们可以配合使用，也可以按任务单独使用。
 
-当前以 Element Plus 和有赞 Vant 作为首轮基础来源，项目已有设计系统和组件优先复用。
+## 这个包怎么工作
 
-**当前阶段：三段工作流及配套规则已有 Skill 文件，组件目录更新检查器可运行；真实项目的变量映射、组件生成与归库闭环尚未验证。** [查看当前进展](#当前进展与下一步)
+Frontend SOP 是页面搭建入口：先读取项目需求、技术栈、目标设备和 DESIGN.md，再调用组件检索 Skill，读取 Spec、选择组件并使用正确的 API。
 
-## 一张图看懂主线
+需要改配色、圆角等视觉参数时，使用设计变量 Skill；缺少合适组件时，使用组件编写 Skill。组件可以直接根据需求编写，也可以参考网页采集结果，或从已有代码整理而来。整理后的组件连同 Spec 和示例提交审核，通过后进入组件库，供后续任务检索和复用。
 
-[![配置视觉方案、使用设计系统、编写和维护组件的横向流程图](assets/design-system-workflow.svg)](assets/design-system-workflow.svg)
+```mermaid
+flowchart LR
+    SOP["Frontend SOP\n页面搭建入口"] --> LIB["Component Library\n检索组件和模板、读取 Spec"]
+    SOP -->|"调整视觉变量"| DESIGN["Generate Design MD"]
+    DESIGN --> LIB
+    LIB -->|"组件适用"| PAGE["使用正确 API\n按模板搭建页面并验证"]
+    LIB -->|"需要新增或修改"| AUTHOR["Component Authoring\n编写或整理组件、补 Spec"]
+    EXT["浏览器采集插件"] --> REPLICATE["Component Replicate\n根据网页参考实现"]
+    REPLICATE --> AUTHOR
+    EXISTING["已有组件代码"] --> AUTHOR
+    AUTHOR --> REVIEW["验证、提交审核并入库"]
+    REVIEW --> LIB
+```
 
-三个职责可以独立调用。DESIGN.md 是已存在的基础；需要调整视觉方案时进入第一段，沿用现有视觉时直接进入第二段。单独补一个组件时可进入第三段，读取已有设计变量和相应规则后执行。
+![设计系统 Agent 工作思路](assets/design-system-method.png)
 
-## 思路总览
+[查看原图](assets/design-system-method.png)
 
-[![设计系统工作思路思维导图](assets/design-system-method.svg)](assets/design-system-method.png)
+## 包含哪些 Skill
 
-[查看高清图片](assets/design-system-method.png) · [可编辑大纲（OPML）](assets/design-system-method.opml)。上图直接展示当前思路，大纲保留为编辑附件。
-
-## 三段分别解决什么问题
-
-| 职责 | 输入 | 关键判断 | 交付 |
-|---|---|---|---|
-| **1. 配置视觉方案** | 已存在的 DESIGN.md、变量体系及本次视觉要求 | 哪些颜色、字体、圆角、阴影等需要调整；浅深对应关系及库映射如何同步 | 更新原 DESIGN.md、变量值与实际组件库映射 |
-| **2. 使用设计系统** | 页面需求、设计变量、项目环境、组件索引、Spec、真实 API 和示例 | 候选是否适用；接口、状态/事件及环境能否满足需求，配置/插槽/组合能否覆盖 | 按契约正确使用组件的页面、需求到调用的对应关系及验证结果；明确的能力缺口 |
-| **3. 编写与维护组件** | 能力缺口、已有组件变更需求，或网页采集参考 | 应新增、扩展还是保留为内部实现；归入哪个库，按什么策略准入 | 组件实现、完整 Spec、示例、验证结果和实际归库状态 |
-
-第三段归库后的组件回到第二段供后续需求复用。新增一个 Slot 或功能，优先作为原组件更新处理，不因为文件或名称变化就登记成另一个组件。
-
-### 第二段怎样匹配组件并正确使用
-
-**需求 → 索引检索候选 → 读取 Spec、真实 API 与示例 → 判断适用性 → 按契约调用并绑定变量 → 验证实际行为。**
-
-| 依据 | Agent 用它做什么 |
-|---|---|
-| 组件/模板的 Agent 可读 Spec | 每项都明确用途、适用/不适用场景、支持系统及使用契约，使 Agent 能理解、查找并判断能否满足需求；模板另说明结构、可替换区域及数据/路由等上下文 |
-| 基于 Spec 信息建立的索引/目录 | 通过用途、场景、框架、目标端、版本和状态检索候选，定位到对应 Spec、源码及示例；索引是检索入口，完整判断仍读取 Spec |
-| 当前版本的真实导出/类型、源码或官方 API，以及可运行示例 | 核对接口是否实际存在，如何导入、配置和扩展；文档冲突时核实并记录，不能猜测调用 |
-| 设计系统变量及适配规则 | 确定样式/主题和启用的语言、RTL、端适配要求；视觉接近不代表行为和环境适用 |
-
-选择后，将需求对应到真实的数据、Props、受控状态、Slots 和 Events，补齐必需 Provider/宿主上下文，再组合页面并验证交互结果。已有配置、插槽或组合能覆盖就复用；确认缺口后，才进入第三段新增或修改组件。仅有检索结果或截图，不足以直接生成调用代码。
-
-### 设计变量如何贯穿三段
-
-DESIGN.md 说明变量的语义和使用规则，变量源码提供真实值，库适配层把它们接到实际组件。
-
-**所有自有组件和页面的设计参数都使用已有变量系统**，包括颜色、字体、尺寸、间距、圆角、阴影和动效参数等。调整视觉方案时修改变量值和库映射；浅深模式使用同名语义变量的对应值。新缺项补回原变量系统，不在组件中临时写死。
-
-已有变量体系可以保留命名和语义。接入 Element Plus 时，分别处理直接映射、粒度差异、自有扩展和缺失项；库端没有直接入口的设计点，明确适配方式或未覆盖范围。具体接法放在 [Element Plus 参考](component-library-skill/component-library/references/element-plus.md)，不把某一库的变量结构当作所有公司的设计系统。
-
-### 多端、多语言、RTL 和动效放在哪里
-
-这些是各阶段共同使用的规则，按需求启用，不单独增加一段主流程。
-
-- **多端**：明确桌面 Web、手机 Web、App 内 H5 或其他平台，再确定布局、交互及真实实现；框架和宿主支持分别验证。
-- **多语言与 RTL**：分别处理文案、地区格式和方向模式；翻译包不代表 RTL 已适配。细则维护在组件库参考文件中。
-- **动效**：继承设计变量，考虑方向、打断与减少动态效果；动效库接入仍为后续工作。
-
-## 一个组件怎样让 Agent 真正用得起来
-
-第三段下面的“编写 Agent 能读懂的组件”包含以下具体工作：组件交付由**实现、Spec、示例和索引**组成。Spec 写清语义和契约，并提供索引检索信息；索引关联它，Agent 读取契约匹配需求、调用实现，并用示例验证。可复用模板也需要对应 Spec。
-
-| Spec 必须回答 | 内容 |
-|---|---|
-| 它是什么、适合用在哪里？ | 身份、职责、适用/不适用场景、所属库，以及与相近组件的区别 |
-| 哪些系统和环境能使用？ | 支持的系统/场景、框架与依赖版本、目标端/宿主及限制；要求支持、已实现和已验证分别记录 |
-| 怎么用、怎么扩展？ | 真实源码/导出、最小调用、必需上下文；完整 Props/API、Slots/内容入口、Events/回调和公开方法 |
-| 谁负责状态和行为？ | 数据结构、状态控制权、事件时机、默认及异常表现、服务/路由等依赖边界 |
-| 如何遵循设计系统？ | 原始 Figma 节点及版本、设计到接口的映射、所有消费变量及主题/适配规则 |
-| 能否信任、如何更新？ | 实际验证及未验证项、代码/Spec 修订、兼容性和迁移、审核与归库状态 |
-
-基础组件、组合组件和业务组件都需要完整契约。编写时同步实现与 Spec：明确职责/环境→定义精确 API、Slots、Events 和状态→引用已有视觉变量→提供真实导出及最小示例→关联 Figma/版本→验证并维护检索信息。接口从实际代码核对，未知项标缺失，不虚构支持或审核结论。[完整 Spec 写法与示例](component-authoring-skill/component-authoring/references/component-spec.md)
-
-提交机制同样属于第三段：**Agent 完成实现、Spec、示例和验证 → 判断所属库及新建/更新 → 登记候选、提交 PR/审核变更包 → 设计及前端负责人审核 → 修改后复审 → 合并正式库 → 按策略发布。** 候选不作为正式稳定组件默认复用，生成 Agent 不自行批准；已有组件更新沿用原 ID。下文维护具体准入和权限规则。
-
-[![第三段展开：编写 Agent 能读懂的组件与提交审核](assets/design-system-component-authoring.svg)](assets/design-system-component-authoring.png)
-
-## 组件怎样进入库，更新怎样回到项目
-
-### 新增、更新和内部实现的边界
-
-| 判断 | 处理 |
-|---|---|
-| 有独立业务职责、现有业务能力不能合理覆盖、有公开契约及明确消费者/复用用途 | 作为新业务组件候选；完成实现、Spec、示例和验证，满足项目准入规则后登记稳定 ID |
-| 给已有组件增加 Slot、能力、状态，或修复/适配 | 沿用原 ID，更新实现、Spec、版本和原索引；检查旧用法及受影响消费者 |
-| 仅外观/数据变体、内部拆分文件、一次性页面片段或原始采集包 | 分别作为主题/配置、内部实现或参考，不自动成为新的公共业务组件 |
-
-候选登记发生在组件生成/修改任务的交付步骤，**不靠定时扫描新文件判断“这算不算业务组件”**。候选不能作为已认可的正式稳定组件供其他项目默认复用。源码、Spec 和示例一致、承诺检查通过，并满足项目审核策略、完成实际合并/登记后，才报告正式归库。[完整 Scope 和准入规则](component-authoring-skill/component-authoring/SKILL.md#scope组件编写范围与业务组件自动登记)
-
-归库位置由组件归属决定：当前接外部基础库，业务封装进入自有业务库；公司自研基础库的通用组件更新回到原基础库。代码归库、共享库发布和 Figma 资产归库分别记录。
-
-基础能力是没有领域专属数据/流程/服务依赖、接口面向跨业务使用的通用交互或展示能力；业务组件承载领域语义与编排。复用次数和视觉复杂程度不能单独决定分类。归属不清时，Agent 给出建议和证据，负责人决定；基础组件新增通用 Slot 与业务组件新增 Slot 分别回原所属库。
-
-### 设计系统设计师什么时候审核、怎么审核
-
-**建议起步采用：开放贡献，正式共享库合并前由指定人工负责人审核。** Agent 可以实现、验证、登记候选和提交变更；不能自行批准自己的提交。私有试验和已有组件的页面内组合按应用开发规则处理，不需要设计系统负责人逐次审批。
-
-| 变更 | 谁在合并前审核 |
-|---|---|
-| 新公共组件、基础组件扩展、全局变量/主题、分类提升、共享 Skill 规则 | 设计系统负责人审核必要性、归属、视觉交互及系统一致性；前端负责人审核实现、API 与兼容性 |
-| 常规域内业务组件变更 | 可委派业务设计/组件负责人和前端负责人；影响跨域规范或分类时再由设计系统负责人审核 |
-| 已明确授权的低风险白名单 | 满足事先批准的范围与检查后可自动处理；起步不默认开启，Agent 不能修改自己的放行规则 |
-
-审核看一个集中变更包：**需求及复用理由、建议分类、前后接口差异、可操作示例和状态对照、变量/设计映射、消费者影响及测试缺口**。设计师决定通过、需修改、拒绝或改分类，前端负责技术结论；不要求设计师代替前端逐行审代码。结论绑定实际修订，实质修改后重新核对。
-
-设计系统负责人应有分类纠正、审核分派、批准/拒绝、提升为基础能力和发起迁移/回滚的权限；无需为此默认拥有所有平台管理权限。贡献、审核、合并/发布及监控权限分开，由实际平台实施。[完整归属、审核与监控规则](component-authoring-skill/component-authoring/references/library-governance.md)
-
-### Agent 怎样帮助负责人跟进变更
-
-事件提醒用于及时发现待审提交、新修订、审核/检查状态、合并和发布；定时汇总补查新增/修改/删除的组件与 Skill、漏掉的事件、超时待审和分类变化。汇总帮助治理，不能代替合并前审核。
-
-每条摘要给出变更对象、建议归属及理由、差异和影响、验证结果、当前审核状态、负责人、原提交/示例入口及下一步。按变更/修订/状态去重，提醒失败保留待发送；监控 Agent 不拥有审批权。
-
-这与下面的消费项目更新是两条流程：前者跟踪“谁提出了什么、谁应审核”，后者跟踪“已发布版本要不要升级”。现有目录检查器只实现后者的一部分，没有部署维护者监控、定时汇总或通知。
-
-### 已发布组件如何持续更新
-
-定时、手动或发布事件触发检查 → 比较源码/Spec/主题等修订 → 提示受影响组件和已知消费者 → 按策略同步目录或迁移项目 → 验证后记录应用版本。
-
-**发现更新、目录已同步、消费项目已升级是三个状态。** Figma 或 Spec 改变不会自然变成可靠的代码修改，需要版本关联、迁移和验证。失败或冲突保留原基线与待处理信息。[更新规则与可运行检查器](component-library-skill/component-library/references/updates.md)
-
-## 怎样验证方法有效
-
-测试贯穿组件使用、编写及更新，分别检查功能逻辑、设计与适配、Agent 执行。
-
-先固定任务、输入和预期，再查看实际代码/调用/交互证据；发现偏离后判断问题来自规则、执行、组件实现还是数据。修改对应部分，复跑原失败用例及相关回归用例。案例结果更新在本主文档，不把“已写测试规则”当作“Agent 已通过测试”。[测试与执行评估](component-authoring-skill/component-authoring/references/evaluation.md)
-
-## 文件怎么找，日常怎么维护
-
-README 只维护方法、入口和当前进展。执行步骤在 Skill 中，细则在对应 references 中；同一规则不在多个说明文件重复维护。
-
-| 需要做的事 | 维护入口 | 负责的细节 |
+| Skill | 用来做什么 | 入口 |
 |---|---|---|
-| 调整已有设计系统的视觉方案 | [generate-design-md](generate-design-md-skill/generate-design-md/SKILL.md) | 第一段；基于已有 DESIGN.md 调整视觉变量、同步浅深关系及实际库映射，保留入口名称 |
-| 根据需求组合界面 | [frontend-sop](frontend-sop-skill/frontend-sop/SKILL.md) | 第二段主入口；通过 Spec/实际接口匹配需求，按契约编排、验证或转交能力缺口 |
-| 查找组件/模板及加载规范 | [component-library](component-library-skill/component-library/SKILL.md) | 第二段配套；索引检索候选，核对 Spec、源码/接口与示例，返回用法和限制；来源登记不代表自动安装 |
-| 编写/修改组件并归库 | [component-authoring](component-authoring-skill/component-authoring/SKILL.md) | 第三段；完整编写、Spec、验证、新增/更新/准入与归库 |
-| 根据网页采集参考实现 | [component-replicate](component-capture-extension/skill/SKILL.md) | 第三段输入分支；采集证据到实现，不把截图当完整代码契约 |
+| **frontend-sop** | 组织页面搭建：明确需求和环境，调用组件检索、编写及验证步骤 | [SKILL.md](frontend-sop-skill/frontend-sop/SKILL.md) |
+| **generate-design-md** | 基于已有 DESIGN.md 调整颜色、圆角、字体等变量，保持浅色和暗色的对应关系 | [SKILL.md](generate-design-md-skill/generate-design-md/SKILL.md) |
+| **component-library** | 查找组件和页面模板，读取 Spec，核对适用范围、API 和用法，加载所需适配规则 | [SKILL.md](component-library-skill/component-library/SKILL.md) |
+| **component-authoring** | 根据需求、网页参考或已有代码编写和整理组件，说明固定/可自定义内容，补齐 Spec、示例并提交审核 | [SKILL.md](component-authoring-skill/component-authoring/SKILL.md) |
+| **component-replicate** | 读取浏览器采集的截图、DOM 和样式，在目标项目中实现参考组件 | [SKILL.md](component-capture-extension/skill/SKILL.md) |
 
-细则入口：[多语言](component-library-skill/component-library/references/internationalization.md) · [RTL](component-library-skill/component-library/references/rtl.md) · [多端/H5](component-library-skill/component-library/references/adaptation.md) · [Element Plus 映射](component-library-skill/component-library/references/element-plus.md) · [Vant](component-library-skill/component-library/references/vant.md) · [Spec](component-authoring-skill/component-authoring/references/component-spec.md) · [测试](component-authoring-skill/component-authoring/references/evaluation.md) · [持续更新](component-library-skill/component-library/references/updates.md) · [工程参考来源](component-authoring-skill/component-authoring/references/engineering.md)。
+多端、多语言和 RTL 规则放在 component-library 的 references 中；Spec 写法、负责人审核和验证规则放在 component-authoring 的 references 中。
 
-归属/审核/维护者监控的细则统一维护在 [library-governance.md](component-authoring-skill/component-authoring/references/library-governance.md)，Skill 入口只保留关键判断，避免各处各写一套审批制度。
+## 浏览器采集插件
 
-项目自己的变量值、组件 Spec 和目录，应维护在目标项目已有事实源中；本工具包保存生成和维护它们的方法。使用时将所需 Skill 文件夹连同 references/scripts 复制到 Agent 支持的技能目录。
+Component Capture Extension 用于在网页上选择组件，采集它的 DOM、计算样式、页面信息和当前可见区域截图。
 
-## 当前进展与下一步
+采集结果交给 component-replicate 作为实现参考，再由 component-authoring 整理组件接口、Spec 和示例。插件本身不直接把网页元素变成完整业务组件。
 
-**阶段结论：方法与规则已整理，局部工具可运行，尚未完成真实项目闭环验证。**
+## 目录结构
 
-| 部分 | 已有结果 | 尚未完成 |
-|---|---|---|
-| 方法与 Skill | 三段职责、五个实际 Skill 入口及配套参考文件；第二段明确索引→Spec/API/示例→匹配→调用→验证 | 在真实任务中核对组件选择及调用效果 |
-| 变量与主题 | 基于已有 DESIGN.md 调整视觉变量、保持浅深对应及 Element Plus 映射的规则 | 用户原文档/变量清单与锁定版本尚未取得，真实视觉调整和映射验证未完成 |
-| 组件与 Spec | 完整编写流程、支持系统/环境契约、接口写法、业务准入和原组件更新规则 | 尚无用新流程生成、验证并登记的真实组件案例 |
-| 测试 | 功能、设计/适配、Agent 执行的验收与修正规则 | 尚无真实 Agent 失败→修正→复测通过的完整证据 |
-| 归库治理 | 基础/业务分类、候选与正式库分离、角色和审核材料、事件提醒及定时汇总规则 | 未配置真实负责人/平台准入权限，也未部署提交监控、汇总调度和通知 |
-| 持续更新 | Python 检查器支持目录比较、轮询、去重提示和目录同步；8 项行为测试通过 | 未接真实来源和消费项目，未部署长期调度/通知，未验证源码迁移 |
-| 网页采集 | 原浏览器插件及参考实现 Skill | 插件仍依赖本地接收端；截图/DOM 同步、逐状态证据和本地导出待完善 |
+```text
+.
+├── frontend-sop-skill/frontend-sop/
+│   └── SKILL.md
+├── generate-design-md-skill/generate-design-md/
+│   └── SKILL.md
+├── component-library-skill/component-library/
+│   ├── SKILL.md
+│   ├── references/                 组件来源、多端、多语言、RTL 等规则
+│   ├── scripts/                    组件目录更新检查器
+│   └── tests/
+├── component-authoring-skill/component-authoring/
+│   ├── SKILL.md
+│   └── references/                 Spec 写法、审核、验证和工程规则
+├── component-capture-extension/
+│   ├── extension/                  浏览器采集插件
+│   └── skill/SKILL.md              component-replicate
+└── assets/
+```
 
-五个 Skill 通过格式校验；本地文档引用完成检查。这些检查不等于组件适配或 Agent 行为已验证。
+## 安装与使用
 
-下一步按一个真实组件贯穿验证，不继续平行堆积规则：
+### Skills
 
-1. 获取原变量文档和目标项目，核对实际组件库/框架版本，完成该组件所需的变量映射。
-2. 选定一个真实需求，完成复用判断或组件编写，交付代码、Spec、示例与归库结果。
-3. 验证主题、相关适配及 Agent 执行，保存证据；如发现偏离，修正并复测。
-4. 在该组件上产生一次变更，验证分类及审核路由、同 ID 更新、维护者提醒和消费项目应用；实际监控接入还需确定来源、频率、渠道和运行宿主。
+将需要的 Skill 文件夹连同 references/scripts 复制到 AI Coding 工具支持的 skills 目录，并配置项目的 DESIGN.md、设计变量、组件库位置和审核入口。
 
-后续仍保留：采集插件修复、动效库接入、按目标项目需要提供 React 等独立实现；演示需建立在真实执行结果之上。
+页面搭建从 frontend-sop 开始；只调整变量、编写组件或根据网页参考实现时，可以单独使用对应 Skill。当前基础来源为 Element Plus 和有赞 Vant，按项目实际框架与版本选择组件实现。
+
+### 浏览器插件
+
+1. 打开 Chromium 系浏览器的扩展管理页，开启开发者模式。
+2. 选择“加载已解压的扩展程序”。
+3. 选择 component-capture-extension/extension/。
+
+插件默认将采集结果发送到 `http://localhost:54321/api/capture`。仓库不包含该接收服务，使用前需要提供兼容接口。
 
 ## 使用条件
 
-多语言和 RTL 规则依据提供的资料提炼，旧系统的特定约定按适用范围标注；不上传原始 PDF 或本机路径。本版本不引入 Storybook。
-
-原扩展代码位于 component-capture-extension/extension，包含所有站点权限，保存依赖本地接收端；更新 Skill 不代表扩展问题已修复。
-
-仓库目前未声明整体开源许可证；外部依赖各自的许可证不覆盖本仓库、设计稿或采集素材。原有检查记录见 SECURITY_REVIEW.md，其结论仅限当时检查范围。
+- 插件会采集所选元素、页面信息和可见区域截图，并使用 `<all_urls>` 权限；只在有权采集的页面上使用。
+- 如使用远程接收服务，需配置 HTTPS、身份验证和数据处理方式。
+- 组件目录更新检查器用于比较已发布组件的变化，不会直接修改页面代码。[使用说明](component-library-skill/component-library/references/updates.md)
+- 原有检查记录见 SECURITY_REVIEW.md。仓库未声明整体开源许可证，外部依赖和采集素材分别遵循其使用条件。
