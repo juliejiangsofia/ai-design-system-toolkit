@@ -1,0 +1,360 @@
+/* Load after Element Plus light/dark CSS and theme.css. */
+:root, html.dark {
+  --el-color-primary: var(--ds-brand-primary);
+  --el-color-success: var(--ds-success);
+  --el-color-warning: var(--ds-warning);
+  --el-color-danger: var(--ds-danger);
+  --el-color-error: var(--ds-danger);
+  --el-color-info: var(--ds-info);
+  --el-text-color-primary: var(--ds-text-primary);
+  --el-text-color-regular: var(--ds-text-secondary);
+  --el-text-color-secondary: var(--ds-text-tertiary);
+  --el-text-color-placeholder: var(--ds-text-disabled);
+  --el-text-color-disabled: var(--ds-text-disabled);
+  --el-bg-color-page: var(--ds-bg-secondary);
+  --el-bg-color: var(--ds-bg-primary);
+  --el-bg-color-overlay: var(--ds-bg-tertiary);
+  --el-border-color: var(--ds-border-primary);
+  --el-border-color-light: var(--ds-border-secondary);
+  --el-border-color-lighter: var(--ds-divider-primary);
+  --el-border-color-extra-light: var(--ds-divider-secondary);
+  --el-border-color-dark: var(--ds-border-primary);
+  --el-border-color-darker: var(--ds-border-primary);
+  --el-fill-color: var(--ds-container-primary);
+  --el-fill-color-light: var(--ds-bg-secondary);
+  --el-fill-color-lighter: var(--ds-bg-tertiary);
+  --el-fill-color-extra-light: var(--ds-bg-primary);
+  --el-fill-color-dark: var(--ds-container-secondary);
+  --el-fill-color-darker: var(--ds-container-secondary);
+  --el-fill-color-blank: var(--ds-bg-primary);
+  --el-disabled-bg-color: var(--ds-bg-disabled);
+  --el-disabled-text-color: var(--ds-text-disabled);
+  --el-disabled-border-color: var(--ds-border-disabled);
+  --el-border-radius-base: var(--ds-radius-rounded-s);
+  --el-border-radius-small: var(--ds-radius-rounded-s);
+  --el-border-radius-round: var(--ds-radius-pill);
+  --el-font-size-extra-large: var(--ds-title-l-regular-font-size);
+  --el-font-size-large: var(--ds-title-m-regular-font-size);
+  --el-font-size-medium: var(--ds-body-l-font-size);
+  --el-font-size-base: var(--ds-body-m-font-size);
+  --el-font-size-small: var(--ds-body-s-font-size);
+  --el-font-size-extra-small: var(--ds-label-s-font-size);
+  --el-font-line-height-primary: var(--ds-body-m-line-height);
+}
+
+:root {
+  --el-color-primary-light-1: #FF6954;
+  --el-color-primary-light-2: #FF7967;
+  --el-color-primary-light-3: #FF8A7A;
+  --el-color-primary-light-4: #FF9B8D;
+  --el-color-primary-light-5: #FFACA0;
+  --el-color-primary-light-6: #FFBCB3;
+  --el-color-primary-light-7: #FFCDC6;
+  --el-color-primary-light-8: #FFDED9;
+  --el-color-primary-light-9: #FFEEEC;
+  --el-color-primary-dark-2: #CC4634;
+  --el-color-success-light-1: #39B159;
+  --el-color-success-light-2: #4FB96C;
+  --el-color-success-light-3: #65C27E;
+  --el-color-success-light-4: #7BCB91;
+  --el-color-success-light-5: #91D4A3;
+  --el-color-success-light-6: #A7DCB5;
+  --el-color-success-light-7: #BDE5C8;
+  --el-color-success-light-8: #D3EEDA;
+  --el-color-success-light-9: #E9F6ED;
+  --el-color-success-dark-2: #1C8639;
+  --el-color-warning-light-1: #F99F1B;
+  --el-color-warning-light-2: #F9A935;
+  --el-color-warning-light-3: #FAB44E;
+  --el-color-warning-light-4: #FBBF67;
+  --el-color-warning-light-5: #FCCA80;
+  --el-color-warning-light-6: #FCD49A;
+  --el-color-warning-light-7: #FDDFB3;
+  --el-color-warning-light-8: #FEEACC;
+  --el-color-warning-light-9: #FEF4E6;
+  --el-color-warning-dark-2: #C67602;
+  --el-color-danger-light-1: #D63734;
+  --el-color-danger-light-2: #DB4D4B;
+  --el-color-danger-light-3: #E06462;
+  --el-color-danger-light-4: #E47A78;
+  --el-color-danger-light-5: #E8908E;
+  --el-color-danger-light-6: #EDA6A5;
+  --el-color-danger-light-7: #F2BCBC;
+  --el-color-danger-light-8: #F6D3D2;
+  --el-color-danger-light-9: #FAE9E8;
+  --el-color-danger-dark-2: #A81A18;
+  --el-color-error-light-1: #D63734;
+  --el-color-error-light-2: #DB4D4B;
+  --el-color-error-light-3: #E06462;
+  --el-color-error-light-4: #E47A78;
+  --el-color-error-light-5: #E8908E;
+  --el-color-error-light-6: #EDA6A5;
+  --el-color-error-light-7: #F2BCBC;
+  --el-color-error-light-8: #F6D3D2;
+  --el-color-error-light-9: #FAE9E8;
+  --el-color-error-dark-2: #A81A18;
+  --el-color-info-light-1: #516FE8;
+  --el-color-info-light-2: #657FEA;
+  --el-color-info-light-3: #788FED;
+  --el-color-info-light-4: #8B9FEF;
+  --el-color-info-light-5: #9EAFF2;
+  --el-color-info-light-6: #B2BFF5;
+  --el-color-info-light-7: #C5CFF7;
+  --el-color-info-light-8: #D8DFFA;
+  --el-color-info-light-9: #ECEFFC;
+  --el-color-info-dark-2: #324CB7;
+}
+
+html.dark {
+  --el-color-primary-light-1: #E8705A;
+  --el-color-primary-light-2: #D06652;
+  --el-color-primary-light-3: #B85B4B;
+  --el-color-primary-light-4: #A15143;
+  --el-color-primary-light-5: #8A473B;
+  --el-color-primary-light-6: #723D33;
+  --el-color-primary-light-7: #5B332B;
+  --el-color-primary-light-8: #432824;
+  --el-color-primary-light-9: #2B1E1C;
+  --el-color-primary-dark-2: #FF9581;
+  --el-color-success-light-1: #3CA856;
+  --el-color-success-light-2: #38984E;
+  --el-color-success-light-3: #348847;
+  --el-color-success-light-4: #2F7740;
+  --el-color-success-light-5: #2A6638;
+  --el-color-success-light-6: #265631;
+  --el-color-success-light-7: #22462A;
+  --el-color-success-light-8: #1D3523;
+  --el-color-success-light-9: #18241B;
+  --el-color-success-dark-2: #67C77D;
+  --el-color-warning-light-1: #E29D2E;
+  --el-color-warning-light-2: #CB8E2B;
+  --el-color-warning-light-3: #B47E28;
+  --el-color-warning-light-4: #9D6F25;
+  --el-color-warning-light-5: #866022;
+  --el-color-warning-light-6: #705120;
+  --el-color-warning-light-7: #59421D;
+  --el-color-warning-light-8: #42321A;
+  --el-color-warning-light-9: #2B2317;
+  --el-color-warning-dark-2: #FABD5A;
+  --el-color-danger-light-1: #C8453C;
+  --el-color-danger-light-2: #B43F38;
+  --el-color-danger-light-3: #A03A34;
+  --el-color-danger-light-4: #8C342F;
+  --el-color-danger-light-5: #782F2A;
+  --el-color-danger-light-6: #642A26;
+  --el-color-danger-light-7: #502422;
+  --el-color-danger-light-8: #3C1F1D;
+  --el-color-danger-light-9: #281918;
+  --el-color-danger-dark-2: #E36E67;
+  --el-color-error-light-1: #C8453C;
+  --el-color-error-light-2: #B43F38;
+  --el-color-error-light-3: #A03A34;
+  --el-color-error-light-4: #8C342F;
+  --el-color-error-light-5: #782F2A;
+  --el-color-error-light-6: #642A26;
+  --el-color-error-light-7: #502422;
+  --el-color-error-light-8: #3C1F1D;
+  --el-color-error-light-9: #281918;
+  --el-color-error-dark-2: #E36E67;
+  --el-color-info-light-1: #4C6CD5;
+  --el-color-info-light-2: #4662BF;
+  --el-color-info-light-3: #3F59AA;
+  --el-color-info-light-4: #394F94;
+  --el-color-info-light-5: #33457F;
+  --el-color-info-light-6: #2D3B6A;
+  --el-color-info-light-7: #273154;
+  --el-color-info-light-8: #20283F;
+  --el-color-info-light-9: #1A1E29;
+  --el-color-info-dark-2: #7591EE;
+}
+
+@supports (color: color-mix(in srgb, red, white)) {
+  :root {
+    --el-color-primary-light-1: color-mix(in srgb, var(--ds-brand-primary) 90%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-2: color-mix(in srgb, var(--ds-brand-primary) 80%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-3: color-mix(in srgb, var(--ds-brand-primary) 70%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-4: color-mix(in srgb, var(--ds-brand-primary) 60%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-5: color-mix(in srgb, var(--ds-brand-primary) 50%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-6: color-mix(in srgb, var(--ds-brand-primary) 40%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-7: color-mix(in srgb, var(--ds-brand-primary) 30%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-8: color-mix(in srgb, var(--ds-brand-primary) 20%, var(--ds-palette-gray-gray12));
+    --el-color-primary-light-9: color-mix(in srgb, var(--ds-brand-primary) 10%, var(--ds-palette-gray-gray12));
+    --el-color-primary-dark-2: color-mix(in srgb, var(--ds-brand-primary) 80%, var(--ds-palette-gray-gray0));
+    --el-color-success-light-1: color-mix(in srgb, var(--ds-success) 90%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-2: color-mix(in srgb, var(--ds-success) 80%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-3: color-mix(in srgb, var(--ds-success) 70%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-4: color-mix(in srgb, var(--ds-success) 60%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-5: color-mix(in srgb, var(--ds-success) 50%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-6: color-mix(in srgb, var(--ds-success) 40%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-7: color-mix(in srgb, var(--ds-success) 30%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-8: color-mix(in srgb, var(--ds-success) 20%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-9: color-mix(in srgb, var(--ds-success) 10%, var(--ds-palette-gray-gray12));
+    --el-color-success-dark-2: color-mix(in srgb, var(--ds-success) 80%, var(--ds-palette-gray-gray0));
+    --el-color-warning-light-1: color-mix(in srgb, var(--ds-warning) 90%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-2: color-mix(in srgb, var(--ds-warning) 80%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-3: color-mix(in srgb, var(--ds-warning) 70%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-4: color-mix(in srgb, var(--ds-warning) 60%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-5: color-mix(in srgb, var(--ds-warning) 50%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-6: color-mix(in srgb, var(--ds-warning) 40%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-7: color-mix(in srgb, var(--ds-warning) 30%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-8: color-mix(in srgb, var(--ds-warning) 20%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-9: color-mix(in srgb, var(--ds-warning) 10%, var(--ds-palette-gray-gray12));
+    --el-color-warning-dark-2: color-mix(in srgb, var(--ds-warning) 80%, var(--ds-palette-gray-gray0));
+    --el-color-danger-light-1: color-mix(in srgb, var(--ds-danger) 90%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-3: color-mix(in srgb, var(--ds-danger) 70%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-4: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-5: color-mix(in srgb, var(--ds-danger) 50%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-6: color-mix(in srgb, var(--ds-danger) 40%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-7: color-mix(in srgb, var(--ds-danger) 30%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-8: color-mix(in srgb, var(--ds-danger) 20%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-9: color-mix(in srgb, var(--ds-danger) 10%, var(--ds-palette-gray-gray12));
+    --el-color-danger-dark-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray0));
+    --el-color-error-light-1: color-mix(in srgb, var(--ds-danger) 90%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-3: color-mix(in srgb, var(--ds-danger) 70%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-4: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-5: color-mix(in srgb, var(--ds-danger) 50%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-6: color-mix(in srgb, var(--ds-danger) 40%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-7: color-mix(in srgb, var(--ds-danger) 30%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-8: color-mix(in srgb, var(--ds-danger) 20%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-9: color-mix(in srgb, var(--ds-danger) 10%, var(--ds-palette-gray-gray12));
+    --el-color-error-dark-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray0));
+    --el-color-info-light-1: color-mix(in srgb, var(--ds-info) 90%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-2: color-mix(in srgb, var(--ds-info) 80%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-3: color-mix(in srgb, var(--ds-info) 70%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-4: color-mix(in srgb, var(--ds-info) 60%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-5: color-mix(in srgb, var(--ds-info) 50%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-6: color-mix(in srgb, var(--ds-info) 40%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-7: color-mix(in srgb, var(--ds-info) 30%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-8: color-mix(in srgb, var(--ds-info) 20%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-9: color-mix(in srgb, var(--ds-info) 10%, var(--ds-palette-gray-gray12));
+    --el-color-info-dark-2: color-mix(in srgb, var(--ds-info) 80%, var(--ds-palette-gray-gray0));
+  }
+  html.dark {
+    --el-color-primary-light-1: color-mix(in srgb, var(--ds-brand-primary) 90%, var(--ds-bg-primary));
+    --el-color-primary-light-2: color-mix(in srgb, var(--ds-brand-primary) 80%, var(--ds-bg-primary));
+    --el-color-primary-light-3: color-mix(in srgb, var(--ds-brand-primary) 70%, var(--ds-bg-primary));
+    --el-color-primary-light-4: color-mix(in srgb, var(--ds-brand-primary) 60%, var(--ds-bg-primary));
+    --el-color-primary-light-5: color-mix(in srgb, var(--ds-brand-primary) 50%, var(--ds-bg-primary));
+    --el-color-primary-light-6: color-mix(in srgb, var(--ds-brand-primary) 40%, var(--ds-bg-primary));
+    --el-color-primary-light-7: color-mix(in srgb, var(--ds-brand-primary) 30%, var(--ds-bg-primary));
+    --el-color-primary-light-8: color-mix(in srgb, var(--ds-brand-primary) 20%, var(--ds-bg-primary));
+    --el-color-primary-light-9: color-mix(in srgb, var(--ds-brand-primary) 10%, var(--ds-bg-primary));
+    --el-color-primary-dark-2: color-mix(in srgb, var(--ds-brand-primary) 80%, var(--ds-palette-gray-gray12));
+    --el-color-success-light-1: color-mix(in srgb, var(--ds-success) 90%, var(--ds-bg-primary));
+    --el-color-success-light-2: color-mix(in srgb, var(--ds-success) 80%, var(--ds-bg-primary));
+    --el-color-success-light-3: color-mix(in srgb, var(--ds-success) 70%, var(--ds-bg-primary));
+    --el-color-success-light-4: color-mix(in srgb, var(--ds-success) 60%, var(--ds-bg-primary));
+    --el-color-success-light-5: color-mix(in srgb, var(--ds-success) 50%, var(--ds-bg-primary));
+    --el-color-success-light-6: color-mix(in srgb, var(--ds-success) 40%, var(--ds-bg-primary));
+    --el-color-success-light-7: color-mix(in srgb, var(--ds-success) 30%, var(--ds-bg-primary));
+    --el-color-success-light-8: color-mix(in srgb, var(--ds-success) 20%, var(--ds-bg-primary));
+    --el-color-success-light-9: color-mix(in srgb, var(--ds-success) 10%, var(--ds-bg-primary));
+    --el-color-success-dark-2: color-mix(in srgb, var(--ds-success) 80%, var(--ds-palette-gray-gray12));
+    --el-color-warning-light-1: color-mix(in srgb, var(--ds-warning) 90%, var(--ds-bg-primary));
+    --el-color-warning-light-2: color-mix(in srgb, var(--ds-warning) 80%, var(--ds-bg-primary));
+    --el-color-warning-light-3: color-mix(in srgb, var(--ds-warning) 70%, var(--ds-bg-primary));
+    --el-color-warning-light-4: color-mix(in srgb, var(--ds-warning) 60%, var(--ds-bg-primary));
+    --el-color-warning-light-5: color-mix(in srgb, var(--ds-warning) 50%, var(--ds-bg-primary));
+    --el-color-warning-light-6: color-mix(in srgb, var(--ds-warning) 40%, var(--ds-bg-primary));
+    --el-color-warning-light-7: color-mix(in srgb, var(--ds-warning) 30%, var(--ds-bg-primary));
+    --el-color-warning-light-8: color-mix(in srgb, var(--ds-warning) 20%, var(--ds-bg-primary));
+    --el-color-warning-light-9: color-mix(in srgb, var(--ds-warning) 10%, var(--ds-bg-primary));
+    --el-color-warning-dark-2: color-mix(in srgb, var(--ds-warning) 80%, var(--ds-palette-gray-gray12));
+    --el-color-danger-light-1: color-mix(in srgb, var(--ds-danger) 90%, var(--ds-bg-primary));
+    --el-color-danger-light-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-bg-primary));
+    --el-color-danger-light-3: color-mix(in srgb, var(--ds-danger) 70%, var(--ds-bg-primary));
+    --el-color-danger-light-4: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-bg-primary));
+    --el-color-danger-light-5: color-mix(in srgb, var(--ds-danger) 50%, var(--ds-bg-primary));
+    --el-color-danger-light-6: color-mix(in srgb, var(--ds-danger) 40%, var(--ds-bg-primary));
+    --el-color-danger-light-7: color-mix(in srgb, var(--ds-danger) 30%, var(--ds-bg-primary));
+    --el-color-danger-light-8: color-mix(in srgb, var(--ds-danger) 20%, var(--ds-bg-primary));
+    --el-color-danger-light-9: color-mix(in srgb, var(--ds-danger) 10%, var(--ds-bg-primary));
+    --el-color-danger-dark-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray12));
+    --el-color-error-light-1: color-mix(in srgb, var(--ds-danger) 90%, var(--ds-bg-primary));
+    --el-color-error-light-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-bg-primary));
+    --el-color-error-light-3: color-mix(in srgb, var(--ds-danger) 70%, var(--ds-bg-primary));
+    --el-color-error-light-4: color-mix(in srgb, var(--ds-danger) 60%, var(--ds-bg-primary));
+    --el-color-error-light-5: color-mix(in srgb, var(--ds-danger) 50%, var(--ds-bg-primary));
+    --el-color-error-light-6: color-mix(in srgb, var(--ds-danger) 40%, var(--ds-bg-primary));
+    --el-color-error-light-7: color-mix(in srgb, var(--ds-danger) 30%, var(--ds-bg-primary));
+    --el-color-error-light-8: color-mix(in srgb, var(--ds-danger) 20%, var(--ds-bg-primary));
+    --el-color-error-light-9: color-mix(in srgb, var(--ds-danger) 10%, var(--ds-bg-primary));
+    --el-color-error-dark-2: color-mix(in srgb, var(--ds-danger) 80%, var(--ds-palette-gray-gray12));
+    --el-color-info-light-1: color-mix(in srgb, var(--ds-info) 90%, var(--ds-bg-primary));
+    --el-color-info-light-2: color-mix(in srgb, var(--ds-info) 80%, var(--ds-bg-primary));
+    --el-color-info-light-3: color-mix(in srgb, var(--ds-info) 70%, var(--ds-bg-primary));
+    --el-color-info-light-4: color-mix(in srgb, var(--ds-info) 60%, var(--ds-bg-primary));
+    --el-color-info-light-5: color-mix(in srgb, var(--ds-info) 50%, var(--ds-bg-primary));
+    --el-color-info-light-6: color-mix(in srgb, var(--ds-info) 40%, var(--ds-bg-primary));
+    --el-color-info-light-7: color-mix(in srgb, var(--ds-info) 30%, var(--ds-bg-primary));
+    --el-color-info-light-8: color-mix(in srgb, var(--ds-info) 20%, var(--ds-bg-primary));
+    --el-color-info-light-9: color-mix(in srgb, var(--ds-info) 10%, var(--ds-bg-primary));
+    --el-color-info-dark-2: color-mix(in srgb, var(--ds-info) 80%, var(--ds-palette-gray-gray12));
+  }
+}
+
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link):not(.is-dashed) {
+  --el-button-bg-color: var(--ds-brand-primary);
+  --el-button-border-color: var(--ds-brand-primary);
+  --el-button-text-color: var(--ds-button-primary-normal-text);
+  --el-button-hover-bg-color: var(--ds-brand-primary-hover);
+  --el-button-hover-border-color: var(--ds-brand-primary-hover);
+  --el-button-hover-text-color: var(--ds-button-primary-hover-text);
+  --el-button-active-bg-color: var(--ds-brand-primary-pressed);
+  --el-button-active-border-color: var(--ds-brand-primary-pressed);
+  --el-button-active-text-color: var(--ds-button-primary-pressed-text);
+}
+
+.el-button--success:not(.is-plain):not(.is-text):not(.is-link):not(.is-dashed) {
+  --el-button-bg-color: var(--ds-success);
+  --el-button-border-color: var(--ds-success);
+  --el-button-text-color: var(--ds-button-success-normal-text);
+  --el-button-hover-bg-color: var(--ds-success-hover);
+  --el-button-hover-border-color: var(--ds-success-hover);
+  --el-button-hover-text-color: var(--ds-button-success-hover-text);
+  --el-button-active-bg-color: var(--ds-success-pressed);
+  --el-button-active-border-color: var(--ds-success-pressed);
+  --el-button-active-text-color: var(--ds-button-success-pressed-text);
+}
+
+.el-button--warning:not(.is-plain):not(.is-text):not(.is-link):not(.is-dashed) {
+  --el-button-bg-color: var(--ds-warning);
+  --el-button-border-color: var(--ds-warning);
+  --el-button-text-color: var(--ds-button-warning-normal-text);
+  --el-button-hover-bg-color: var(--ds-warning-hover);
+  --el-button-hover-border-color: var(--ds-warning-hover);
+  --el-button-hover-text-color: var(--ds-button-warning-hover-text);
+  --el-button-active-bg-color: var(--ds-warning-pressed);
+  --el-button-active-border-color: var(--ds-warning-pressed);
+  --el-button-active-text-color: var(--ds-button-warning-pressed-text);
+}
+
+.el-button--danger:not(.is-plain):not(.is-text):not(.is-link):not(.is-dashed) {
+  --el-button-bg-color: var(--ds-danger);
+  --el-button-border-color: var(--ds-danger);
+  --el-button-text-color: var(--ds-button-danger-normal-text);
+  --el-button-hover-bg-color: var(--ds-danger-hover);
+  --el-button-hover-border-color: var(--ds-danger-hover);
+  --el-button-hover-text-color: var(--ds-button-danger-hover-text);
+  --el-button-active-bg-color: var(--ds-danger-pressed);
+  --el-button-active-border-color: var(--ds-danger-pressed);
+  --el-button-active-text-color: var(--ds-button-danger-pressed-text);
+}
+
+.el-button--info:not(.is-plain):not(.is-text):not(.is-link):not(.is-dashed) {
+  --el-button-bg-color: var(--ds-info);
+  --el-button-border-color: var(--ds-info);
+  --el-button-text-color: var(--ds-button-info-normal-text);
+  --el-button-hover-bg-color: var(--ds-info-hover);
+  --el-button-hover-border-color: var(--ds-info-hover);
+  --el-button-hover-text-color: var(--ds-button-info-hover-text);
+  --el-button-active-bg-color: var(--ds-info-pressed);
+  --el-button-active-border-color: var(--ds-info-pressed);
+  --el-button-active-text-color: var(--ds-button-info-pressed-text);
+}
+
+.el-card { --el-card-border-radius: var(--ds-radius-rounded-m); }
+.el-dialog { --el-dialog-border-radius: var(--ds-radius-rounded-m); }
+.el-link.el-link--primary { --el-link-text-color: var(--ds-link-readable); --el-link-hover-text-color: var(--ds-link-readable); }

@@ -11,6 +11,17 @@ description: >-
 确定本次颜色、圆角等视觉参数，让所有组件和页面统一使用，并保持浅色与暗色的对应关系。
 技能名保留 generate-design-md，继续使用原有入口。
 
+## 默认 DESIGN.md
+
+本 Skill 随包提供 [默认 DESIGN.md](assets/default-design/DESIGN.md) 和同目录的 tokens.json、theme.css、element-plus.css。
+默认值使用 Sunset 颜色、Modern 圆角/间距、提供的 20 种文字样式，并补齐暗色配置；阴影引用 Element Plus。
+项目已有 DESIGN.md 和变量时继续沿用；尚未配置时，以本包默认文件为基础复制到项目实际设计文档和样式位置，
+再按需求调整。不能覆盖项目已有设计文件，也不能把默认值说成用户原项目已确认的值。
+
+tokens.json 是这套默认值的修改入口，文档和 CSS 通过 `python scripts/build_default_design.py` 重新生成。
+需要导出到其他目录时加 `--output-dir <目标目录>`；先核对目标文件，避免覆盖人工修改。
+使用方式和样式加载顺序见默认 DESIGN.md。只有安装并加载真实组件库和主题后，才检查是否实际生效。
+
 ## 1. 读取已有基础和本次视觉要求
 
 定位已有 DESIGN.md/设计主文档、变量源码、主题入口、组件库版本及样式/构建配置。
