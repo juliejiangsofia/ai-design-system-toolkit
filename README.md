@@ -20,7 +20,7 @@
 
 [![设计系统横向流程图](assets/design-system-workflow.svg)](assets/design-system-workflow.svg)
 
-[查看可放大的横向原图](assets/design-system-workflow.svg)。上方保留三段职责，下方是贯穿它们的更新闭环。
+[查看横向工程流程图原图](assets/design-system-workflow.svg) · [Graphviz 源文件](assets/design-system-workflow.dot)。矩形表示处理步骤，菱形表示判断，实线表示执行路径，虚线表示持续维护关系。
 
 
 归库不是只记一个组件名，也不只是保存截图。可复用库需保存实际实现及调用规范；如团队维护 Figma 组件库，关联其设计组件/节点，没有对应设计资产时标待补，不能将代码归库声称为已创建 Figma 组件。
