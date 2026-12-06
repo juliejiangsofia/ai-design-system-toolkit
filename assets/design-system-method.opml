@@ -13,7 +13,9 @@
       <outline text="2. 使用设计系统：优先复用已有能力">
         <outline text="明确需求、业务系统、框架与目标端" />
         <outline text="按需启用多端、多语言和 RTL 规则" />
-        <outline text="查找组件与模板，组合页面；缺能力进入第三段" />
+        <outline text="通过索引检索候选，读取 Spec、真实 API 和示例匹配需求" />
+        <outline text="按契约配置数据/状态/插槽/事件，绑定变量并组合页面" />
+        <outline text="验证实际调用；确认能力缺口后进入第三段" />
       </outline>
       <outline text="3. 编写与维护组件：把缺口变成可复用能力">
         <outline text="需求直写，或从网页采集参考后实现" />

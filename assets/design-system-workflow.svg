@@ -21,9 +21,9 @@
 <text x="310" y="698" class="sub" text-anchor="middle"><tspan x="310" dy="0">已有成熟系统的团队</tspan><tspan x="310" dy="35">读取后即可进入第二段</tspan></text>
 <text x="960" y="258" class="" text-anchor="middle"><tspan x="960" dy="0">确认页面需求和目标端</tspan><tspan x="960" dy="35">按需启用多端、多语言、RTL 规则</tspan></text>
 <path d="M960 310 V355" class="down"/>
-<text x="960" y="401" class="" text-anchor="middle"><tspan x="960" dy="0">应用设计系统变量</tspan><tspan x="960" dy="35">查找已有模板、业务组件和基础组件</tspan></text>
-<path d="M960 451 V513" class="down"/>
-<text x="960" y="564" class="" text-anchor="middle"><tspan x="960" dy="0">组件够用：复用并组合页面</tspan><tspan x="960" dy="35">验收功能、主题及启用的适配要求</tspan></text>
+<text x="960" y="380" class="" text-anchor="middle"><tspan x="960" dy="0">通过索引查找已有组件和模板</tspan><tspan x="960" dy="35">读取 Spec / API / 示例，匹配需求</tspan><tspan x="960" dy="35">按契约调用，绑定设计系统变量</tspan></text>
+<path d="M960 474 V513" class="down"/>
+<text x="960" y="564" class="" text-anchor="middle"><tspan x="960" dy="0">组件适用：按契约组合页面</tspan><tspan x="960" dy="35">验证调用行为、主题及适配要求</tspan></text>
 <path d="M718 656 H1202" fill="none" stroke="#ddd" stroke-width="1"/>
 <text x="960" y="698" class="sub" text-anchor="middle"><tspan x="960" dy="0">测试也检查 Agent 是否按规则执行</tspan><tspan x="960" dy="35">发现偏离 → 修正 → 复测</tspan></text>
 <rect x="1368" y="222" width="226" height="79" rx="4" fill="white" stroke="#bbb" stroke-width="1.3"/>
